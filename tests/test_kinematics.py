@@ -49,3 +49,17 @@ def test_odometry_from_ticks_putar_di_tempat():
     expected_arc = math.pi * 0.05
     assert ds == pytest.approx(0.0)
     assert dtheta == pytest.approx((2.0 * expected_arc) / L)
+
+
+def test_validasi_wheel_base_positif():
+    with pytest.raises(ValueError, match="wheel_base"):
+        forward(0.5, 0.5, 0.0)
+    with pytest.raises(ValueError, match="wheel_base"):
+        inverse(0.4, 0.8, -0.3)
+    with pytest.raises(ValueError, match="wheel_base"):
+        odometry_from_ticks(100, 100, 1000, 0.05, 0.0)
+
+
+def test_validasi_ticks_per_rev_positif():
+    with pytest.raises(ValueError, match="ticks_per_rev"):
+        odometry_from_ticks(100, 100, 0, 0.05, L)
