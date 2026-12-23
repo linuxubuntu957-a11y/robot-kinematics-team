@@ -26,8 +26,8 @@ Pustaka Python **`diffdrive`** untuk perhitungan kinematika dan odometri robot *
 Seluruh unit test diverifikasi otomatis oleh GitHub Actions pada **Python 3.10** dan **Python 3.12** menggunakan `ruff` dan `pytest --cov`:
 
 - **Linting (`ruff check .`)**: `All checks passed!`
-- **Unit Test (`pytest -v`)**: **7 / 7 PASSED**
-- **Code Coverage (`pytest --cov=diffdrive`)**: **96%** (laporan `coverage.xml` & `htmlcov/` diunggah sebagai *workflow artifact* `coverage-report`)
+- **Unit Test (`pytest -v`)**: **9 / 9 PASSED** (termasuk validasi `wheel_base > 0` dan `ticks_per_rev > 0`)
+- **Code Coverage (`pytest --cov=diffdrive`)**: **97%** (laporan `coverage.xml` & `htmlcov/` diunggah sebagai *workflow artifact* `coverage-report`)
 
 ![Hasil Pengujian Kinematika dan Cakupan Kode](docs/images/kinematics_test_results.png)
 
@@ -49,6 +49,9 @@ Repositori ini dilindungi oleh branch ruleset **`lindungi-main`** (`Required app
 | Rilis Pertama | **Anggota A** (`linuxubuntu957-a11y`) | Tag `v1.0.0` | Rilis resmi fitur `forward`, `inverse`, `saturate`, `integrate_pose` | Published (`v1.0.0`) |
 | Odometri & Coverage | **Anggota B** (`trxxyxxrt-arch`) | `feature/6-odometry` → **PR #7** | Implementasi `odometry_from_ticks()`, 2 unit test, & job `coverage` artifact | Merged (`5116d01`), Issue `#6` Closed |
 | Rilis Kedua | **Anggota A** (`linuxubuntu957-a11y`) | Tag `v1.1.0` | Rilis fitur odometri *tick encoder* & CI *coverage* | Published (`v1.1.0`) |
+| Dokumentasi Visual | **Anggota B** (`trxxyxxrt-arch`) | `docs/readme-visuals` → **PR #8** | Tambah `README.md`, grafik pengujian, & diagram kolaborasi | Merged (`f8eedef`) |
+| Perapian & Validasi | **Anggota B** (`trxxyxxrt-arch`) | `chore/cleanup-and-validation` → **PR #9** | Rapikan `.gitignore`, samakan `pyproject.toml` (`1.1.0`), validasi `wheel_base > 0` & `ticks_per_rev > 0` | Merged (`9266ab0`), 9 passed (97%) |
+| Papan Kanban | **Anggota A** (`linuxubuntu957-a11y`) | [Projects #1](https://github.com/users/linuxubuntu957-a11y/projects/1) | `Robot Kinematics Board` memuat Issue `#1`, `#2`, `#3`, `#6` | Done |
 
 ---
 
@@ -62,7 +65,7 @@ robot-kinematics-team/
 │   └── kinematics.py           # Implementasi forward, integrate_pose, inverse, saturate, odometry_from_ticks
 ├── docs/images/                # Dokumentasi visual hasil pengujian & alur kolaborasi
 ├── tests/
-│   └── test_kinematics.py      # 7 unit test kinematika & odometri
+│   └── test_kinematics.py      # 9 unit test kinematika, odometri, & validasi input
 ├── .gitignore
 ├── pyproject.toml              # Konfigurasi pytest & ruff (line-length = 100)
 ├── requirements-dev.txt        # pytest, pytest-cov, ruff
